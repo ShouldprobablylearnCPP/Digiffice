@@ -24,6 +24,7 @@ namespace DigifficeWPFControls
         public bool IsTransforming { get; set; } = false;
         public bool IsDragReady { get; set; } = false;
         public bool IsDragging { get; set; } = false;
+        public bool CreationLock { get; set; } = true;
 
         public DraggableSizablePicturebox()
         {
@@ -53,6 +54,11 @@ namespace DigifficeWPFControls
 
         private void BaseImg_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
+            if (CreationLock)
+            {
+                CreationLock = false;
+            }
+
             if (IsTransforming)
             {
                 IsDragReady = true;
@@ -74,7 +80,7 @@ namespace DigifficeWPFControls
                 rightResizer.Visibility = Visibility.Hidden;
                 IsTransforming = false;
             }
-            else if (!IsTransforming)
+            else if (!IsTransforming && !CreationLock)
             {
                 // Show the resizers when the user clicks on the image
                 topLeftResizer.Visibility = Visibility.Visible;

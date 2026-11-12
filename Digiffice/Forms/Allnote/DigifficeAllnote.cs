@@ -658,37 +658,9 @@ namespace Digiffice
                     Point relativePoint = pagebg.PointToClient(Cursor.Position);
                     int newWidth = relativePoint.X - newPanel.Location.X;
                     newPanel.Width = newWidth;
-
-                    // Loop gets each controls and applies new Locations/Sizes - works due to each control being a different type
-                    foreach (Control ctrl in newPanel.Controls)
-                    {
-                        // Try Catch blocks detect type of control
-                        try
-                        {
-                            // Gets RichTextBox and does necessary size changes
-                            RichTextBox rtb = (RichTextBox)ctrl;
-                            rtb.Size = new Size(newPanel.Width - 2, rtb.Height);
-                            newPanel.Height = rtb.Height + 11;
-                        }
-                        catch (InvalidCastException)
-                        {
-
-                        }
-
-                        try
-                        {
-                            // Gets Panel and applies new Location(s)
-                            Panel pnl = (Panel)ctrl;
-                            if (pnl == xResizeArrows)
-                            {
-                                pnl.Location = new Point(newPanel.Width - (pnl.Width + 1), 1);
-                            }
-                        }
-                        catch (InvalidCastException)
-                        {
-
-                        }
-                    }
+                    newRichTextBox.Width = newPanel.Width - 2;
+                    newPanel.Height = newRichTextBox.Height + 11;
+                    xResizeArrows.Location = new Point(newPanel.Width - (xResizeArrows.Width + 1), 1);
 
                     eHeader.element = elements.convertControlToRTB(newPanel, newRichTextBox); // Update elementHeader
                 }
